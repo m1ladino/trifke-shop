@@ -3,206 +3,480 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trifke shop · Flash akcija</title>
+<title>Trifke · Black Friday</title>
+<meta name="description" content="Black Friday cene i paketi, Trifke elektronika.">
+<meta property="og:title" content="Trifke · Black Friday">
+<meta property="og:description" content="AirPods od 1.640 rsd i 3 BF paketa. Dodaj u porudžbinu i pošalji jednom porukom u DM.">
+<meta property="og:image" content="https://m1ladino.github.io/trifke-akcije/thumb.png">
+<meta property="og:url" content="https://m1ladino.github.io/trifke-akcije/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b0b0d; --card:#141418; --card2:#1b1b21; --line:#26262e;
-    --txt:#f4f4f6; --mute:#9a9aa6; --hot:#ff3b2f; --hot2:#ff7a1a; --lime:#d4ff3a;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* VOICE: noćni izlog, glasan ali uglađen, kao Black Friday plakat Trifke elektronike
+   IDEA: plakat sa slike oživljen: crno-beli studio, svetleći FRIDAY, ogroman znak %
+   PICTURE: veliki % od tankih belih linija sa slušalicama i satom na kosoj gredi
+   COLOUR and TYPE: samo crno, belo i sivo; Manrope, umeren bold
+   LAYOUT: plakat-hero, traka, mreža artikala sa dugmetom Uzimam, paketi uskoro */
+:root{color-scheme:dark;--bg:#070707;--c1:#111;--c2:#181818;--ln:#2a2a2a;--ink:#f5f5f5;--mu:#8c8c8c}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.w{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-  /* ticker */
-  .ticker{background:var(--hot);color:#fff;overflow:hidden;white-space:nowrap;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-  .ticker div{display:inline-block;padding:9px 0;animation:tick 22s linear infinite}
-  .ticker span{margin:0 18px}
-  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* hero */
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 70% 40%,#262626,transparent 70%),radial-gradient(ellipse 50% 40% at 10% 0,#1c1c1c,transparent 70%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:20px;padding:44px 0 56px;min-height:min(88vh,760px)}
+.logo{font-weight:600;font-size:13px;letter-spacing:.3em;color:var(--mu)}
+h1{margin-top:22px;line-height:.92}
+h1 .a{display:block;font-weight:200;font-size:clamp(54px,9vw,116px);letter-spacing:-.01em}
+h1 .b{display:block;font-weight:800;font-size:clamp(64px,11.5vw,150px);letter-spacing:-.02em;text-shadow:0 0 18px rgba(255,255,255,.55),0 0 60px rgba(255,255,255,.25);animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 10px rgba(255,255,255,.3),0 0 30px rgba(255,255,255,.12)}}
+.lead{margin-top:22px;font-size:clamp(16px,2vw,18px);color:#cfcfcf;max-width:500px}
+.lead b{color:#fff;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;background:#fff;color:#000;font:600 15px Manrope;text-decoration:none;border:0;cursor:pointer;box-shadow:0 0 30px rgba(255,255,255,.25)}
+.btn.o{background:transparent;color:#fff;border:1px solid #444;box-shadow:none}
+.tagx{position:absolute;right:max(4vw,16px);top:40px;transform:rotate(8deg);background:linear-gradient(135deg,#fff,#cfcfcf);color:#000;padding:12px 18px 12px 26px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);font:700 13px Manrope;line-height:1.05;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.tagx b{display:block;font-size:30px;letter-spacing:-.02em}
+.art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;justify-self:center}
+.art svg{width:100%;height:100%;overflow:visible}
 
-  /* hero */
-  header{padding:56px 0 34px;position:relative;overflow:hidden}
-  header::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-180px;background:radial-gradient(circle,rgba(255,59,47,.35),transparent 65%);pointer-events:none}
-  .brand{font-weight:700;color:var(--mute);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
-  .badge{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:rgba(212,255,58,.1);color:var(--lime);border:1px solid rgba(212,255,58,.35);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.4s infinite}
-  @keyframes pulse{50%{opacity:.25}}
-  h1{font-family:"Archivo Black",sans-serif;font-size:clamp(48px,11vw,112px);line-height:.92;letter-spacing:-.02em;margin-top:16px;text-transform:uppercase}
-  h1 em{font-style:normal;background:linear-gradient(90deg,var(--hot),var(--hot2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{margin-top:18px;font-size:clamp(16px,2.2vw,19px);color:#cfcfd6;max-width:620px}
-  .lead b{color:#fff}
-  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-  .stat b{display:block;font-family:"Archivo Black";font-size:22px}
-  .stat small{color:var(--mute);font-size:12.5px}
+.art .fl{animation:fl 5s ease-in-out infinite}.art .d1{animation-delay:-1s}.art .d2{animation-delay:-2s}.art .d3{animation-delay:-3s}.art .d4{animation-delay:-4s}.art .d5{animation-delay:-.5s}
+@keyframes fl{50%{transform:translateY(-5px)}}
+.art .spin{transform-origin:294px 292px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.art .tw circle{animation:tw 2.6s ease-in-out infinite}.art .tw circle:nth-child(2n){animation-delay:-1.3s}@keyframes tw{50%{opacity:.15}}
 
-  /* filters */
-  .bar{position:sticky;top:0;z-index:5;background:rgba(11,11,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0}
-  .bar .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-  .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:9px 15px;border-radius:99px;font:600 14px Inter;cursor:pointer}
-  .chip.on{background:var(--txt);color:#000;border-color:var(--txt)}
+/* ticker */
+.tick{background:#fff;color:#000;overflow:hidden;white-space:nowrap;font:500 14px Manrope;letter-spacing:.06em;border-block:1px solid #fff}
+.tick div{display:inline-block;padding:11px 0;animation:tk 26s linear infinite}
+.tick span{margin:0 22px}
+.tick i{font-style:normal;opacity:.35}
+@keyframes tk{to{transform:translateX(-50%)}}
 
-  /* grid */
-  main{padding:28px 0 40px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;position:relative;transition:transform .15s,border-color .15s}
-  .card:hover{transform:translateY(-2px);border-color:#3a3a45}
-  .card.hl{border-color:var(--hot);background:linear-gradient(180deg,rgba(255,59,47,.1),var(--card) 45%)}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .num{font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
-  .tag{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em;background:var(--hot);color:#fff}
-  .tag.l{background:var(--lime);color:#000}
-  .tag.g{background:#2a2a33;color:#fff}
-  .card h3{font-size:19px;font-weight:800;margin:12px 0 14px;line-height:1.2}
-  ul.items{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
-  ul.items li{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border-radius:11px;padding:10px 12px;font-weight:600;font-size:15px}
-  ul.items li span{color:var(--mute);font-weight:700;font-size:14px}
-  .tiers{display:flex;gap:6px;margin-bottom:14px}
-  .tier{flex:1;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:11px;padding:9px 4px;font:700 14px Inter;cursor:pointer}
-  .tier.on{border-color:var(--hot);background:rgba(255,59,47,.15)}
-  .price{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px dashed var(--line)}
-  .price b{font-family:"Archivo Black";font-size:32px;line-height:1;letter-spacing:-.01em}
-  .price b small{font-family:Inter;font-weight:700;font-size:15px;color:var(--mute);margin-left:4px}
-  .per{font-size:12.5px;color:var(--lime);font-weight:700;text-align:right}
-  .cta{margin-top:14px;width:100%;border:0;border-radius:12px;padding:13px;font:800 15px Inter;cursor:pointer;background:var(--txt);color:#000;transition:background .15s}
-  .card.hl .cta{background:linear-gradient(90deg,var(--hot),var(--hot2));color:#fff}
-  .cta.ok{background:var(--lime)!important;color:#000!important}
+/* sekcije */
+section{padding:clamp(40px,6vw,76px) 0}
+h2{font-weight:700;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2 span{font-weight:200}
+.sub{color:var(--mu);margin-top:8px;max-width:620px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(7,7,7,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.bar .w{display:flex;gap:10px;overflow-x:auto;padding-block:14px;scrollbar-width:none}
+.chip{flex:none;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid #555;background:#1d1d1d;color:#fff;font:500 15px Manrope;cursor:pointer;transition:background .15s,border-color .15s}
+.chip:first-child{margin-left:auto}.chip:last-child{margin-right:auto}
+.chip:hover{border-color:#999;background:#262626}
+.chip.on{background:#fff;color:#000;border-color:#fff;box-shadow:0 0 22px rgba(255,255,255,.3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:14px;margin-top:28px}
+.card{position:relative;background:linear-gradient(180deg,var(--c2),var(--c1));border:1px solid var(--ln);border-radius:22px;padding:20px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:#555}
+.card.big{border-color:#777;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 40px rgba(255,255,255,.06)}
+.ico{width:54px;height:54px;border-radius:16px;background:#000;border:1px solid var(--ln);display:grid;place-items:center}
+.ico svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.off{position:absolute;right:16px;top:18px;font:500 15px Manrope;background:#fff;color:#000;padding:6px 11px;border-radius:99px}
+.off.new{background:transparent;color:#fff;border:1px solid #fff;font-size:12px;letter-spacing:.08em}
+.card h3{font-size:18px;font-weight:600;margin:16px 0 2px;line-height:1.25}
+.cat{display:inline-block;align-self:flex-start;margin-top:6px;font-size:13px;color:#e6e6e6;border:1px solid #444;border-radius:99px;padding:3px 10px}
+.pr{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pr b{font:600 38px/1 Manrope;letter-spacing:-.01em;white-space:nowrap}
+.pr b small{font:500 14px Manrope;color:var(--mu);margin-left:4px}
+.pr s{color:var(--mu);font-size:15px;white-space:nowrap}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:12px}
+.tiers span{border:1px solid var(--ln);border-radius:10px;padding:6px 4px;text-align:center;font-size:13px;font-weight:600;color:#bdbdbd;cursor:pointer;white-space:nowrap}
+.tiers em{display:block;font-style:normal;font-size:11px;font-weight:400;color:var(--mu)}
+.tiers span.on{background:#fff;color:#000;border-color:#fff}.tiers span.on em{color:#444}
+.fix{margin-top:12px;border:1px dashed var(--ln);border-radius:10px;padding:10px;text-align:center;font-size:13px;color:var(--mu)}
+.chk{display:flex;align-items:center;gap:12px;margin-top:12px;min-height:44px;padding:8px 12px;border:1px solid var(--ln);border-radius:12px;cursor:pointer;font-size:14px;font-weight:500;transition:border-color .15s,background .15s}
+.chk small{display:block;font-size:12px;font-weight:400;color:var(--mu)}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk .box{flex:none;width:22px;height:22px;border:1.5px solid #777;border-radius:6px;display:grid;place-items:center}
+.chk input:checked+.box{background:#fff;border-color:#fff}
+.chk input:checked+.box::after{content:"";width:6px;height:11px;border:solid #000;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.chk:has(input:checked){border-color:#fff;background:#1a1a1a}
+.chk:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.save{font-size:13px;color:#cfcfcf;margin-top:4px;min-height:20px}
+.act{display:flex;gap:8px;margin-top:14px}
+.qty{display:flex;align-items:center;border:1px solid var(--ln);border-radius:14px;background:#000}
+.qty button{width:40px;height:46px;background:none;border:0;color:#fff;font:400 20px Manrope;cursor:pointer}
+.qty output{width:26px;text-align:center;font-weight:600}
+.take{flex:1;white-space:nowrap;min-height:48px;border:0;border-radius:14px;background:#fff;color:#000;font:600 15px Manrope;cursor:pointer;transition:background .15s}
+.take.ok{background:#bdbdbd}
+button:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.empty{display:none;color:var(--mu);padding:30px 0;text-align:center}
 
-  /* how */
-  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0 44px}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-  .step i{font-style:normal;font-family:"Archivo Black";font-size:28px;color:var(--hot)}
-  .step h4{margin:8px 0 4px;font-size:16px}
-  .step p{color:var(--mute);font-size:14.5px}
-  h2{font-family:"Archivo Black";font-size:clamp(28px,5vw,40px);text-transform:uppercase;margin-bottom:14px}
+/* paketi + koraci */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;margin-top:34px;align-items:stretch;padding-block:14px}
+.bnd{--edge:linear-gradient(150deg,#6a6a6a,#1a1a1a 35%,#0f0f0f 65%,#5a5a5a);position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:28px 26px 24px;display:flex;flex-direction:column;border:1px solid transparent;background:radial-gradient(120% 70% at 50% 0,#202020,#0b0b0b 60%) padding-box,var(--edge) border-box;box-shadow:0 30px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .35s,box-shadow .35s}
+.bnd::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+.bnd::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:2;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-18deg);transition:left .9s;pointer-events:none}
+.bnd:hover{transform:translateY(-6px);box-shadow:0 40px 80px -30px rgba(0,0,0,1),0 0 50px rgba(255,255,255,.06)}
+.bnd:hover::after{left:130%}
+.bnd.hl{--edge:linear-gradient(150deg,#fff,#8a8a8a 25%,#2a2a2a 50%,#9a9a9a 75%,#fff);transform:scale(1.03);z-index:1;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 70px rgba(255,255,255,.14),0 40px 80px -30px #000}
+.bnd.hl:hover{transform:scale(1.03) translateY(-6px)}
+.bnd.hl .shine{position:absolute;inset:-1px;border-radius:28px;z-index:-1;background:conic-gradient(from var(--a,0deg),transparent 0 70%,rgba(255,255,255,.35) 80%,transparent 90%);animation:rot 6s linear infinite;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:1px}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.bnd .wm{position:absolute;right:-6px;top:54px;z-index:-1;font-size:150px;font-weight:800;line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);pointer-events:none}
+.bnd .head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bnd .tier{font-size:13px;color:#bdbdbd;display:flex;align-items:center;gap:8px}
+.bnd .tier i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
+.bnd .lab{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid #555;color:#fff;white-space:nowrap}
+.bnd.hl .lab{background:linear-gradient(135deg,#fff,#cfcfcf);color:#000;border-color:#fff}
+.bnd h3{font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.05;margin:22px 0 6px;text-wrap:balance}
+.bnd h3 b{display:block;font-weight:800;text-shadow:0 0 24px rgba(255,255,255,.25)}
+.bnd .kom{color:var(--mu);font-size:14px}
+.bnd ul{list-style:none;margin:22px 0 4px;display:flex;flex-direction:column}
+.bnd li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);font-size:15px}
+.bnd li:last-child{border-bottom:1px solid rgba(255,255,255,.07)}
+.bnd li .ic{width:38px;height:38px;border-radius:12px;background:linear-gradient(160deg,#2a2a2a,#0a0a0a);border:1px solid #333;display:grid;place-items:center}
+.bnd li .ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bnd li small{display:block;color:var(--mu);font-size:12px}
+.bnd li .q{font-weight:700;font-size:15px;background:#fff;color:#000;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.bnd .pr{margin-top:auto;padding-top:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bnd .pr b{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1;background:linear-gradient(180deg,#fff 40%,#9a9a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bnd .pr b small{-webkit-text-fill-color:var(--mu);font-size:15px;font-weight:500;margin-left:5px}
+.bnd .was{text-align:right;font-size:13px;color:var(--mu);line-height:1.4}
+.bnd .was s{font-size:15px}
+.bnd .pill{display:inline-flex;margin-top:12px;align-self:flex-start;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+.bnd .take{min-height:54px;font-size:16px;font-weight:700;background:linear-gradient(180deg,#fff,#d8d8d8);box-shadow:0 8px 24px -8px rgba(255,255,255,.35)}
+@media(max-width:600px){.bnd.hl,.bnd.hl:hover{transform:none}.bnd h3{font-size:26px}.bnd .pr b{font-size:40px}}
+.soon{margin-top:26px;border:1px dashed #444;border-radius:24px;padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:repeating-linear-gradient(135deg,#0d0d0d 0 14px,#0a0a0a 14px 28px)}
+.soon .n{font:500 clamp(64px,10vw,110px)/1 Manrope}
+.soon h3{font-size:22px;font-weight:600}
+.soon p{color:var(--mu);margin-top:6px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.step{border:1px solid var(--ln);border-radius:20px;padding:22px;background:var(--c1)}
+.step b{font:500 34px Manrope}
+.step h4{margin:6px 0 4px;font-size:17px}
+.step p{color:var(--mu);font-size:15px}
+footer{border-top:1px solid var(--ln);padding:34px 0 48px;text-align:center;color:var(--mu);font-size:13px}
+footer strong{display:block;color:#fff;letter-spacing:.3em;font-size:14px;margin-bottom:6px}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-160%);background:#fff;color:#000;padding:14px 20px;border-radius:16px;font-weight:700;font-size:15px;max-width:min(92vw,460px);box-shadow:0 10px 40px rgba(0,0,0,.6);transition:transform .3s,visibility .3s;z-index:60;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
 
-  .final{background:linear-gradient(120deg,var(--hot),var(--hot2));border-radius:24px;padding:34px 26px;text-align:center;margin-bottom:40px}
-  .final h2{color:#fff;margin-bottom:8px}
-  .final p{color:#ffe9e4;font-weight:500;max-width:520px;margin:0 auto}
-  footer{color:var(--mute);font-size:13px;text-align:center;padding:0 0 40px}
-  .empty{display:none;color:var(--mute);text-align:center;padding:30px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;min-height:0;padding-top:30px}.art{max-width:380px;order:2}.tagx{top:22px}}
+@media(max-width:600px){.soon{grid-template-columns:1fr}.tagx{transform:rotate(8deg) scale(.82);transform-origin:right top}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.obar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(760px,calc(100% - 20px));z-index:40;background:#fff;color:#000;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.orow{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 18px}
+.orow>div{flex:1;min-width:0}.orow small{display:block;font-size:12px;color:#555}.orow b{font-size:16px;font-weight:700;white-space:nowrap}
+.ob1,.ob2{min-height:46px;border-radius:14px;border:0;font:600 15px Manrope;cursor:pointer;padding:0 16px;white-space:nowrap}
+.ob1{background:#000;color:#fff}.ob2{background:#eee;color:#000}
+.opanel{padding:14px 18px 4px;border-bottom:1px solid #e5e5e5;max-height:45vh;overflow:auto}
+.opanel ul{list-style:none}.opanel li{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee;font-size:15px}
+.opanel li small{display:block;font-size:12px;color:#666}.ot{font-weight:700;white-space:nowrap}
+.orm{width:36px;height:36px;border-radius:10px;border:0;background:#f1f1f1;color:#000;font-size:20px;cursor:pointer}
+.oclr{background:none;border:0;color:#666;font:500 14px Manrope;padding:10px 0;cursor:pointer;text-decoration:underline}
+.inord{margin-top:10px;font-size:13px;font-weight:600;color:#fff;text-align:center}
+body.hasbar{padding-bottom:110px}
+.obar button:focus-visible{outline:2px solid #000;outline-offset:2px}
+@media(max-width:600px){.orow{flex-wrap:wrap;padding:10px}.orow>div{flex-basis:100%;padding:0 4px 4px}.ob1{flex:1}}
+/* === JEDNOSTAVNA VERZIJA: prepisuje stilove iznad === */
+header{background:none}
+.hero{display:block;min-height:0;padding:56px 0 40px;text-align:center}
+.hero .lead{margin-inline:auto}.hero .row{justify-content:center}
+h1 .a{font-size:clamp(40px,7vw,72px)}
+h1 .b{font-size:clamp(48px,9vw,96px);text-shadow:none;animation:none}
+.btn{box-shadow:none}
+.bar{background:var(--bg);backdrop-filter:none}
+.chip.on{box-shadow:none}
+section{padding:40px 0}
+h2{font-size:clamp(26px,4vw,36px)}
+.grid{gap:10px}
+.card,.card.big{background:var(--c1);border-color:var(--ln);box-shadow:none;border-radius:16px;padding:18px}
+.card:hover{transform:none;border-color:#444}
+.ico{display:none}
+.card h3{margin-top:0;padding-right:60px;font-size:17px}
+.off{top:16px;font-size:13px;padding:4px 9px}
+.cat{border:0;padding:0;margin-top:2px;color:var(--mu)}
+.pr b{font-size:30px}
+.tiers{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.tiers span{border:0;padding:2px 0;color:var(--mu);text-align:left}
+.tiers em{display:inline;font-size:13px;margin-right:4px}
+.tiers span.on{background:none;color:#fff;text-decoration:underline;text-underline-offset:4px}.tiers span.on em{color:#fff}
+.chk{border:0;padding:6px 0;min-height:40px}.chk:has(input:checked){background:none}
+.chk small{display:none}
+.fix{border:0;padding:4px 0;text-align:left}
+.how1{color:var(--mu);text-align:center;max-width:620px;margin:0 auto}.how1 b{color:#fff;font-weight:600}
+footer{padding:24px 0 36px}
+.steps{list-style:none;display:flex;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:8px;font-size:14px;color:#ddd;border:1px solid #333;border-radius:99px;padding:6px 14px 6px 6px}
+.steps b{width:24px;height:24px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:13px}
+#osumw{cursor:pointer}
+/* ===== TELEFON ===== */
+@media(max-width:600px){
+ .hero{padding:26px 0 18px}
+ .logo{font-size:11px}
+ h1{margin-top:12px}
+ h1 .a{font-size:46px}h1 .b{font-size:60px}
+ .lead{display:none}
+ .steps{margin-top:16px;gap:6px}.steps li{font-size:13px;padding:5px 12px 5px 5px}.steps b{width:22px;height:22px;font-size:12px}
+ .hero .row{display:none}
+ .bar .w{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding-block:10px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+ .chip,.chip:first-child,.chip:last-child{margin:0;min-height:38px;padding:0 14px;font-size:14px}
+ .chip:last-child{margin-right:28px}
+ section{padding:24px 0}
+ h2{font-size:26px}
+ .sub{font-size:14px;margin-top:4px}
+ .grid{gap:10px;margin-top:16px}
+ .card,.card.big{padding:14px;border-radius:16px}
+ .card h3{font-size:16px;padding-right:58px}
+ .off{top:12px;right:12px;font-size:12px;padding:3px 8px}
+ .cat{display:none}
+ .pr{padding-top:8px;gap:8px}.pr b{font-size:28px}.pr b small{font-size:12px}.pr s{font-size:13px}
+ .save{font-size:12px;margin-top:2px;min-height:0}
+ .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:10px}
+ .tiers span{border:1px solid var(--ln);border-radius:9px;padding:5px 2px;text-align:center;font-size:13px;color:#ddd}
+ .tiers em{display:block;font-size:11px;margin:0}
+ .tiers span.on{background:#fff;color:#000;text-decoration:none;border-color:#fff}.tiers span.on em{color:#444}
+ .fix{display:none}
+ .chk{margin-top:6px;min-height:40px;font-size:14px;gap:10px;padding:4px 0}
+ .chk .box{width:20px;height:20px}
+ .act{margin-top:6px;gap:6px}
+ .qty button{width:42px;height:46px}
+ .take{min-height:46px;font-size:15px}
+ .inord{margin-top:6px;font-size:12px}
+ .bgrid{gap:14px;margin-top:16px;padding-block:0}
+ .bnd,.bnd.hl{padding:20px 18px 18px;border-radius:22px}
+ .bnd .wm{font-size:110px;top:40px}
+ .bnd h3{font-size:24px;margin:14px 0 4px}
+ .bnd ul{margin:14px 0 0}
+ .bnd li{grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:8px 0;font-size:14px}
+ .bnd li .ic{width:32px;height:32px;border-radius:10px}.bnd li .ic svg{width:17px;height:17px}
+ .bnd .pr{padding-top:16px}.bnd .pr b{font-size:36px}
+ .bnd .pill{font-size:12px;margin-top:8px}
+ .bnd .take{min-height:50px}
+ .how1{font-size:14px}
+ .obar{bottom:8px;width:calc(100% - 16px);border-radius:18px}
+ .orow{flex-wrap:nowrap;padding:8px 8px 8px 14px;gap:8px}
+ .orow>div{flex:1;flex-basis:auto;padding:0}
+ .orow b{font-size:17px}.orow small{white-space:nowrap}
+ #otog{display:none}
+ .ob1{flex:none;min-height:48px;padding:0 16px;font-size:14px}
+ .opanel{padding:10px 14px 2px;max-height:50vh}
+ .opanel li{font-size:14px}
+ body.hasbar{padding-bottom:90px}
+ footer{padding-bottom:28px}
+}
+.toast{padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 24px);top:auto;bottom:100px;text-align:center;opacity:0;transform:translate(-50%,12px);transition:opacity .25s,transform .25s,visibility .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.olink{display:inline-block;margin-left:4px;background:#000;color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
+.orow small{display:flex;align-items:center;gap:2px;font-size:13px;color:#333}
+.opanel li{padding:10px 0}.opanel li>span:first-child{font-weight:500}
+@media(max-width:600px){.opanel{max-height:55vh}.opanel li{grid-template-columns:minmax(0,1fr) auto 34px;font-size:14px}}
 </style>
 </head>
 <body>
 
-<div class="ticker"><div id="tk"></div></div>
 
 <header>
-  <div class="wrap">
-    <div class="brand">Trifke shop</div>
-    <div class="badge"><span class="dot"></span>Akcija je aktivna · dok traju zalihe</div>
-    <h1>Flash<br><em>sale</em> 🚀</h1>
-    <p class="lead">13 gotovih paketa po cenama koje <b>nećeš videti u redovnom cenovniku</b>. Uzmi više komada, plati manje po komadu i <b>zaradi više na svakoj prodaji</b>.</p>
-    <div class="stats">
-      <div class="stat"><b>13</b><small>akcijskih paketa</small></div>
-      <div class="stat"><b>od 7.000</b><small>rsd ulaz u akciju</small></div>
-      <div class="stat"><b>do 11 kom</b><small>u jednom paketu</small></div>
+  <span id="maxOff" hidden></span>
+  <div class="w hero">
+    <div>
+      <div class="logo">TRIFKE ELEKTRONIKA</div>
+      <h1><span class="a">Black</span><span class="b">FRIDAY</span></h1>
+      <p class="lead">Najniže cene ove godine na <b>AirPods, satove, Samsung slušalice i punjače</b>. Dodaj šta hoćeš u porudžbinu i pošalji je jednom porukom u DM.</p>
+      <ol class="steps"><li><b>1</b>Dodaj</li><li><b>2</b>Kopiraj</li><li><b>3</b>Pošalji u DM</li></ol>
+      <div class="row">
+        <a class="btn" href="#artikli">Pogledaj cene</a>
+        
+      </div>
     </div>
+    
   </div>
 </header>
 
-<nav class="bar"><div class="wrap" id="filters"></div></nav>
+<div id="tk" hidden></div>
 
-<main>
-  <div class="wrap">
+<nav class="bar" aria-label="Kategorije"><div class="w" id="filters"></div></nav>
+
+<section id="artikli">
+  <div class="w">
+    <h2>Cene <span>po komadu</span></h2>
+    <p class="sub">Više komada, niža cena. AirPods 2, 3, 4 i Pro 2 se sabiraju.</p>
     <div class="grid" id="grid"></div>
-    <p class="empty" id="empty">Nema paketa u ovoj kategoriji.</p>
-  </div>
-</main>
-
-<section class="wrap">
-  <h2>Kako poručuješ</h2>
-  <div class="how">
-    <div class="step"><i>01</i><h4>Izaberi paket</h4><p>Pogledaj opcije gore i nađi kombinaciju koja ti odgovara za tvoje kupce.</p></div>
-    <div class="step"><i>02</i><h4>Kopiraj poruku</h4><p>Klikni „Uzimam ovaj paket" i poruka sa brojem opcije i cenom ide u clipboard.</p></div>
-    <div class="step"><i>03</i><h4>Pošalji nam je</h4><p>Nalepi poruku u DM ili Viber, potvrdimo stanje i šaljemo paket.</p></div>
-  </div>
-
-  <div class="final">
-    <h2>Ne čekaj kraj akcije</h2>
-    <p>Akcijske cene važe dok ima robe na stanju. Kad nestane, vraćamo se na redovan cenovnik.</p>
+    <p class="empty" id="empty">Nema artikala u ovoj kategoriji.</p>
   </div>
 </section>
 
-<footer>Trifke shop · akcijske cene su u dinarima i važe za pakete u celini.</footer>
+<section id="paketi" style="padding-top:0">
+  <div class="w">
+    <h2>BF <span>paketi</span></h2>
+    <p class="sub">Gotove kombinacije po ceni nižoj nego kad uzimaš iste artikle pojedinačno na akciji.</p>
+    <div class="bgrid" id="bgrid"></div>
+  </div>
+</section>
+
+<section id="kako" style="padding-top:0"><div class="w"><p class="how1">Dodaj artikle i pakete koje hoćeš, pa dole klikni <b>Kopiraj porudžbinu</b> i nalepi poruku u DM. Ako hoćeš da proverimo robu pre slanja, štikliraj "Provera pre slanja".</p></div></section>
+
+<footer><div class="w"><strong>TRIFKE ELEKTRONIKA</strong>Sve cene su u dinarima.</div></footer>
+
+<div class="obar" id="obar" hidden>
+  <div class="opanel" id="opanel" hidden><ul id="olist"></ul><button class="oclr" id="oclr">Obriši sve</button></div>
+  <div class="orow"><div id="osumw" role="button" tabindex="0"><small><span id="ocnt"></span> <span class="olink" id="oarr">Pogledaj ▴</span></small><b id="osum"></b></div><button class="ob2" id="otog">Pregled</button><button class="ob1" id="ocopy">Kopiraj porudžbinu</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-const A = "Air 2/3/4/Pro2";
-const P = [
-  {n:1, t:"Max + Air mix", tags:["max","mix"], items:[["Max",1],["Air 5",1],[A,2]], price:16000},
-  {n:2, t:"Max + veliki Air mix", tags:["max","mix"], items:[["Max",1],["Air 5",2],[A,3]], price:18500, badge:["Najviše za pare","l"]},
-  {n:3, t:"Max ORG + Air 5", tags:["max"], items:[["Max ORG",1],["Air 5",3]], price:17000},
-  {n:4, t:"Max ORG + Air po izboru", tags:["max"], tiers:[[2,13500],[3,14500],[5,16000]], base:[["Max ORG",1]], tierItem:A, badge:["Biraš količinu","g"]},
-  {n:5, t:"Mega paket", tags:["max","mix"], items:[["Max ORG",1],["Air 5",5],[A,5]], price:28000, badge:["🔥 Najveći paket"], hl:true},
-  {n:6, t:"Air 5 duo", tags:["air"], items:[["Air 5",2]], price:7000, badge:["Najlakši ulaz","g"]},
-  {n:7, t:"Air 5 trio", tags:["air"], items:[["Air 5",3]], price:9500},
-  {n:8, t:"Air 5 × 5", tags:["air"], items:[["Air 5",5]], price:13000, badge:["Hit"], hl:true},
-  {n:9, t:"Air mix 2 + 2", tags:["air","mix"], items:[["Air 5",2],[A,2]], price:8500},
-  {n:10, t:"Air mix 3 + 3", tags:["air","mix"], items:[["Air 5",3],[A,3]], price:10800, badge:["Top odnos","l"]},
-  {n:11, t:"Pro 3 + Air paket", tags:["air","mix"], items:[[A,5],["Pro 3",2]], price:8800, badge:["Najjeftinije po kom"], hl:true},
-  {n:12, t:"Max + Air 5 + Pro 2", tags:["max","mix"], items:[["Max",1],["Air 5",2],["Pro 2",2]], price:18800},
-  {n:13, t:"Max + Pro 3", tags:["max"], items:[["Pro 3",2],["Max",1]], price:15500},
+{
+const IC={
+  pod:'<rect x="4" y="9" width="16" height="12" rx="4"/><path d="M4 13h16"/><path d="M8 3v5M16 3v5"/><circle cx="8" cy="3" r="1.5"/><circle cx="16" cy="3" r="1.5"/>',
+  max:'<path d="M4 14a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="5" height="8" rx="2"/><rect x="16.5" y="13" width="5" height="8" rx="2"/>',
+  buds:'<circle cx="8" cy="10" r="4"/><circle cx="16" cy="14" r="4"/><path d="M8 14v4M16 18v3"/>',
+  watch:'<rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6V2h6v4M9 18v4h6v-4"/><path d="M12 9v3l2 1"/>',
+  plug:'<rect x="6" y="7" width="12" height="9" rx="2"/><path d="M10 3v4M14 3v4M12 16v5"/>',
+  bat:'<rect x="5" y="3" width="14" height="18" rx="3"/><circle cx="12" cy="12" r="4"/>'
+};
+// [naziv, kategorija, ikonica, redovna (null = novo), BF cena, [cena po kom za 2, 3, 4+]]
+const P=[
+ ["AirPods Pro 2","air","pod",2500,1790,[1740,1690,1640]],
+ ["AirPods 4","air","pod",2550,1790,[1740,1690,1640]],
+ ["AirPods 2","air","pod",2500,1790,[1740,1690,1640]],
+ ["AirPods 3","air","pod",2500,1790,[1740,1690,1640]],
+ ["AirPods 2 JACE","air","pod",null,2990,[2890,2790,2690]],
+ ["AirPods 3 JACE","air","pod",null,2990,[2890,2790,2690]],
+ ["AirPods Pro 3 (ANC)","air","pod",3500,2790,[2690,2590,2490]],
+ ["AirPods 5 (ANC)","air","pod",4500,3790,[3690,3590,3490]],
+ ["AirPods Max (ANC)","air","max",14000,12990],
+ ["Samsung Buds 2 Pro","sam","buds",3800,2990,[2890,2790,2690]],
+ ["Samsung Buds 3 Pro","sam","buds",4000,3190,[3090,2990,2890]],
+ ["Samsung Buds 4 Pro","sam","buds",null,3490,[3390,3290,3190]],
+ ["HK10 Ultra 3","sat","watch",9000,5990,[5790,5590,5390]],
+ ["Apple Watch Ultra 2","sat","watch",9000,7490,[7290,7090,6890]],
+ ["Apple punjač (kabl + adapter)","pun","plug",1500,990],
+ ["Apple punjač (Type-C)","pun","plug",2000,1590,[1540,1490,1440]],
+ ["Samsung punjač","pun","plug",null,1190,[1140,1090,1040]],
+ ["MagSafe punjač","pun","plug",3500,2790,[2690,2590,2490]],
+ ["Battery pack","pun","bat",3000,2490,[2390,2290,2190]]
 ];
-const F = [["all","Svi paketi"],["max","Sa Max-om"],["air","Samo AirPods"],["mix","Mix paketi"]];
-const fmt = n => n.toLocaleString("sr-RS").replace(/,/g,".");
-let cur = "all";
+const CAT={air:"Apple slušalice",sam:"Samsung slušalice",sat:"Satovi",pun:"Punjači i baterije"};
+const F=[["all","Sve"],["pak","Paketi"],["air","AirPods"],["sam","Samsung"],["sat","Satovi"],["pun","Punjači"]];
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const pct=(r,c)=>Math.round((1-c/r)*100);
+const maxOff=Math.max(...P.filter(p=>p[3]).map(p=>pct(p[3],p[4])));
+document.getElementById("maxOff").textContent="-"+maxOff+"%";
 
-document.getElementById("tk").innerHTML =
-  Array(2).fill("<span>⚡ Flash sale</span><span>13 paketa</span><span>Cene od 7.000 rsd</span><span>Dok traju zalihe</span><span>⚡ Trifke shop</span><span>Više komada = manja cena</span>").join("");
+const ring={};
+ring.innerHTML=Array.from({length:8},(_,i)=>{const a=i/8*360;return `<g transform="rotate(${a} 294 292) translate(294 234) rotate(0)"><use href="#case" x="-19" y="-15" width="38" height="31"/></g>`}).join("");
 
-function itemsHTML(items){return items.map(([a,k])=>`<li>${a}<span>${k} kom</span></li>`).join("")}
+const tk=["Black Friday","AirPods od 1.790 rsd","Do -"+maxOff+"%","Satovi od 5.990 rsd","Trifke elektronika","Novo: AirPods JACE i Buds 4 Pro"];
+document.getElementById("tk").innerHTML=Array(2).fill(tk.map(t=>`<span>${t}</span><i>✦</i>`).join("")).join("");
 
-function card(p){
-  const el = document.createElement("article");
-  el.className = "card"+(p.hl?" hl":"");
-  el.dataset.tags = p.tags.join(" ");
-  const badge = p.badge ? `<span class="tag ${p.badge[1]||""}">${p.badge[0]}</span>` : "";
-  el.innerHTML = `<div class="top"><span class="num">Opcija ${p.n}</span>${badge}</div><h3>${p.t}</h3>`;
-  const body = document.createElement("div");
-  body.style.cssText = "display:flex;flex-direction:column;flex:1";
-  el.appendChild(body);
-  let sel = 0;
-  const render = () => {
-    let items = p.items, price = p.price, tiersH = "";
-    if (p.tiers){
-      const [k,pr] = p.tiers[sel];
-      items = [...p.base,[p.tierItem,k]]; price = pr;
-      tiersH = `<div class="tiers">${p.tiers.map(([k],i)=>`<button class="tier ${i===sel?"on":""}" data-i="${i}">${k} kom</button>`).join("")}</div>`;
-    }
-    const kom = items.reduce((s,[,k])=>s+k,0);
-    const per = !items.some(([a])=>a.startsWith("Max")) ? `≈ ${fmt(Math.round(price/kom))} rsd/kom` : `${kom} kom ukupno`;
-    body.innerHTML = `${tiersH}<ul class="items">${itemsHTML(items)}</ul>
-      <div class="price"><b>${fmt(price)}<small>rsd</small></b><span class="per">${per}</span></div>
-      <button class="cta">Uzimam ovaj paket</button>`;
-    body.querySelectorAll(".tier").forEach(b=>b.onclick=()=>{sel=+b.dataset.i;render()});
-    const cta = body.querySelector(".cta");
-    cta.onclick = async () => {
-      const list = items.map(([a,k])=>`${a} x${k}`).join(", ");
-      const msg = `Zdravo! Uzimam Opciju ${p.n} sa akcije (${list}) za ${fmt(price)} rsd.`;
-      try{ await navigator.clipboard.writeText(msg); cta.textContent="✓ Poruka kopirana, pošalji nam je"; }
-      catch(e){ cta.textContent=`Napiši nam: „Opcija ${p.n}"`; }
-      cta.classList.add("ok");
-      setTimeout(()=>{cta.textContent="Uzimam ovaj paket";cta.classList.remove("ok")},2600);
-    };
-  };
-  render();
-  return el;
+const grid=document.getElementById("grid");
+const toast=document.getElementById("toast");let tt;
+const show=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2800)};
+
+const lbl=(i,q)=>q>1?`Dodaj · ${fmt(unit(i,q)*q)} rsd`:"Dodaj";
+const base=(i,q)=>{const t=P[i][5];return !t||q<2?P[i][4]:t[Math.min(q,4)-2]};
+const GRP=[0,1,2,3]; // AirPods Pro 2, 4, 2, 3: kolicine se sabiraju za popust
+const others=i=>GRP.includes(i)?GRP.filter(j=>j!==i).reduce((s,j)=>s+(O["p"+j]?O["p"+j].q:0),0):0;
+const unit=(i,q)=>base(i,q+others(i));
+function refresh(card){
+  const i=+card.dataset.i,q=+card.querySelector("output").textContent,o=others(i),eff=q+o;
+  const u=base(i,eff),r=P[i][3],p=P[i][4];
+  card.querySelector(".u").textContent=fmt(u);
+  card.querySelector(".take").textContent=lbl(i,q);
+  card.querySelector(".save").textContent=o?`Cena za ${eff} AirPods ukupno u porudžbini`:(r?`Uštediš ${fmt((r-u)*q)} rsd${q>1?` na ${q} kom`:" po komadu"}`:(u<p?`Uštediš ${fmt((p-u)*q)} rsd na ${q} kom`:"Novo u ponudi, BF cena"));
+  card.querySelectorAll(".tiers span").forEach(s=>s.classList.toggle("on",+s.dataset.q===Math.min(eff,4)));
 }
+grid.innerHTML=P.map(([n,c,ic,r,p,t],i)=>{
+  const o=r?pct(r,p):0;
+  return `<article class="card${o>=28?" big":""}" data-c="${c}" data-i="${i}">
+    <div class="ico"><svg viewBox="0 0 24 24">${IC[ic]}</svg></div>
+    ${r?`<span class="off">-${o}%</span>`:`<span class="off new">NOVO</span>`}
+    <h3>${n}</h3><div class="cat">${CAT[c]}</div>
+    <div class="pr"><b><span class="u">${fmt(p)}</span><small>rsd/kom</small></b>${r?`<s>${fmt(r)} rsd</s>`:""}</div>
+    <div class="save">${r?`Uštediš ${fmt(r-p)} rsd po komadu`:"Novo u ponudi, BF cena"}</div>
+    ${t?`<div class="tiers">${[1,2,3,4].map(q=>`<span data-q="${q}"${q===1?' class="on"':""}><em>${q===4?"4+":q} kom</em>${fmt(base(i,q))}</span>`).join("")}</div>`:`<div class="fix">Ista BF cena za svaku količinu</div>`}
+    <label class="chk"><input type="checkbox"><span class="box"></span><span>Provera pre slanja<small>Proverimo artikal pre nego što ga pošaljemo</small></span></label>
+    <div class="act">
+      <div class="qty"><button class="m" aria-label="Manje">−</button><output>1</output><button class="p" aria-label="Više">+</button></div>
+      <button class="take">Dodaj</button>
+    </div><div class="inord" hidden></div></article>`}).join("");
 
-const grid = document.getElementById("grid");
-P.forEach(p=>grid.appendChild(card(p)));
-
-const fw = document.getElementById("filters");
-F.forEach(([k,l])=>{
-  const b=document.createElement("button");
-  b.className="chip"+(k===cur?" on":""); b.textContent=l;
-  b.onclick=()=>{cur=k;fw.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");
-    let shown=0;
-    grid.querySelectorAll(".card").forEach(c=>{const v=k==="all"||c.dataset.tags.includes(k);c.style.display=v?"":"none";shown+=v});
-    document.getElementById("empty").style.display=shown?"none":"block";};
-  fw.appendChild(b);
+grid.addEventListener("click",async e=>{
+  const card=e.target.closest(".card");if(!card)return;
+  const out=card.querySelector("output");let q=+out.textContent;
+  const i=+card.dataset.i;
+  const set=v=>{q=v;out.textContent=q;refresh(card)};
+  if(e.target.closest(".m")){set(Math.max(1,q-1));return}
+  if(e.target.closest(".p")){set(Math.min(99,q+1));return}
+  const tq=e.target.closest(".tiers span");if(tq){set(+tq.dataset.q);return}
+  const b=e.target.closest(".take");if(!b)return;
+  O["p"+i]={q,pv:card.querySelector(".chk input").checked};save();draw();
+  show(`✓ Dodato: ${P[i][0]} x${q}`);
 });
+grid.addEventListener("change",e=>{const card=e.target.closest(".card");const k=card&&"p"+card.dataset.i;if(k&&O[k]){O[k].pv=e.target.checked;save();draw()}});
+
+const AP="AirPods po izboru";
+const B=[
+ ["Crni duo",[[AP,2,"pod","2 / 3 / 4 / Pro 2"]],2990,5000,3580,"Najlakši ulaz",false,"01"],
+ ["Ponoćna smena",[[AP,3,"pod","2 / 3 / 4 / Pro 2"],["Samsung Buds 3 Pro",2,"buds"],["Apple punjač",1,"plug","kabl + adapter"]],9990,17000,12740,"Najbolji odnos",true,"02"],
+ ["Totalni blackout",[["HK10 Ultra 3",1,"watch"],[AP,5,"pod","2 / 3 / 4 / Pro 2"],["Samsung Buds 3 Pro",2,"buds"],["AirPods 5 (ANC)",1,"pod"],["MagSafe punjač",1,"plug"]],24990,37500,27900,"Sve u jednom",false,"03"]
+];
+const bg=document.getElementById("bgrid");
+bg.innerHTML=B.map(([n,it,p,r,bf,lab,hl,no],i)=>{const k=it.reduce((s,x)=>s+x[1],0);const [w1,...w2]=n.split(" ");return `<article class="bnd${hl?" hl":""}" data-b="${i}">${hl?'<span class="shine"></span>':""}
+  <span class="wm">${k}×</span>
+  <div class="head"><span class="tier"><i></i>Paket ${no}</span><span class="lab">${lab}</span></div>
+  <h3>${w1} <b>${w2.join(" ")}</b></h3><div class="kom">${k} komada u paketu</div>
+  <ul>${it.map(([a,q,ic,sub])=>`<li><span class="ic"><svg viewBox="0 0 24 24">${IC[ic]}</svg></span><span>${a}${sub?`<small>${sub}</small>`:""}</span><span class="q">×${q}</span></li>`).join("")}</ul>
+  <div class="pr"><b>${fmt(p)}<small>rsd</small></b><div class="was">redovno<br><s>${fmt(r)} rsd</s></div></div>
+  <span class="pill">−${fmt(bf-p)} rsd u odnosu na pojedinačno</span>
+  <label class="chk"><input type="checkbox"><span class="box"></span><span>Provera pre slanja<small>Proverimo artikle pre nego što ih pošaljemo</small></span></label>
+  <div class="act"><button class="take">Dodaj paket</button></div><div class="inord" hidden></div></article>`}).join("");
+bg.addEventListener("click",e=>{
+  const b=e.target.closest(".take");if(!b)return;const c=b.closest(".bnd");const k="b"+c.dataset.b;
+  O[k]={q:(O[k]?.q||0)+1,pv:c.querySelector(".chk input").checked};save();draw();
+  show(`✓ Dodato: ${B[+c.dataset.b][0]}`);
+});
+bg.addEventListener("change",e=>{const c=e.target.closest(".bnd");const k=c&&"b"+c.dataset.b;if(k&&O[k]){O[k].pv=e.target.checked;save();draw()}});
+
+/* porudzbina */
+let O={};try{O=JSON.parse(localStorage.getItem("trifke-bf-por")||"{}")||{}}catch(e){O={}}
+O=Object.fromEntries(Object.entries(O).filter(([k,v])=>v&&v.q>0&&(k[0]==="p"?P[+k.slice(1)]:B[+k.slice(1)])));
+const save=()=>{try{localStorage.setItem("trifke-bf-por",JSON.stringify(O))}catch(e){}};
+const line=(k,v)=>{const i=+k.slice(1);
+  if(k[0]==="p"){const u=unit(i,v.q);return {n:P[i][0],q:v.q,u,t:u*v.q,pv:v.pv,kom:v.q,unit:"kom"}}
+  const x=B[i];return {n:"Paket "+x[0],q:v.q,u:x[2],t:x[2]*v.q,pv:v.pv,kom:v.q,unit:v.q===1?"paket":"paketa",air:x[1].some(y=>y[0]===AP)}};
+const ob=document.getElementById("obar"),ol=document.getElementById("olist");
+function draw(){
+  const L=Object.entries(O).map(([k,v])=>[k,line(k,v)]);
+  const tot=L.reduce((s,[,l])=>s+l.t,0),cnt=L.length;
+  ob.hidden=!cnt;document.body.classList.toggle("hasbar",!!cnt);
+  if(!cnt){document.getElementById("opanel").hidden=true}
+  document.getElementById("osum").textContent=`${fmt(tot)} rsd`;document.getElementById("ocnt").textContent=`${cnt} ${cnt===1?"stavka":cnt<5?"stavke":"stavki"}`;
+  ol.innerHTML=L.map(([k,l])=>`<li><span>${l.n} <b>x${l.q}</b>${l.pv?"<small>provera pre slanja</small>":""}</span><span class="ot">${fmt(l.t)} rsd</span><button class="orm" data-k="${k}" aria-label="Ukloni">×</button></li>`).join("");
+  document.querySelectorAll(".card").forEach(refresh);
+  document.querySelectorAll(".card").forEach(c=>{const v=O["p"+c.dataset.i],d=c.querySelector(".inord");d.hidden=!v;if(v)d.textContent=`✓ U porudžbini: ${v.q} kom`});
+  document.querySelectorAll(".bnd").forEach(c=>{const v=O["b"+c.dataset.b],d=c.querySelector(".inord");d.hidden=!v;if(v)d.textContent=`✓ U porudžbini: ${v.q} ${v.q===1?"paket":"paketa"}`});
+}
+const tog=()=>{const p=document.getElementById("opanel");p.hidden=!p.hidden;document.getElementById("otog").textContent=p.hidden?"Pregled":"Zatvori";document.getElementById("oarr").textContent=p.hidden?"Pogledaj ▴":"Sakrij ▾"};
+document.getElementById("otog").onclick=tog;document.getElementById("osumw").onclick=tog;document.getElementById("osumw").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}};
+ol.addEventListener("click",e=>{const b=e.target.closest(".orm");if(!b)return;delete O[b.dataset.k];save();draw()});
+document.getElementById("oclr").onclick=()=>{O={};save();draw()};
+document.getElementById("ocopy").onclick=async e=>{
+  const b=e.currentTarget;const L=Object.entries(O).map(([k,v])=>line(k,v));if(!L.length)return;
+  const tot=L.reduce((s,l)=>s+l.t,0);
+  const msg=["Zdravo! Porudžbina sa Black Friday akcije:",...L.map(l=>`- ${l.n} x${l.q} po ${fmt(l.u)} = ${fmt(l.t)} rsd${l.pv?" (provera pre slanja)":""}`),`Ukupno: ${fmt(tot)} rsd`,...(L.some(l=>l.air)?["Za AirPods po izboru ću napisati koje modele hoću."]:[])].join("\n");
+  try{await navigator.clipboard.writeText(msg);b.textContent="✓ Kopirano";show("✓ Kopirano, nalepi poruku u DM")}
+  catch(err){document.getElementById("opanel").hidden=false;show("Kopiranje nije uspelo, prepiši stavke iz pregleda u DM.")}
+  setTimeout(()=>b.textContent="Kopiraj porudžbinu",2400);
+};
+draw();
+
+
+const fw=document.getElementById("filters");
+fw.innerHTML=F.map(([k,l])=>`<button class="chip${k==="all"?" on":""}" data-k="${k}">${l}</button>`).join("");
+fw.addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;
+  fw.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));
+  let s=0;grid.querySelectorAll(".card").forEach(c=>{const v=k==="all"||c.dataset.c===k;c.style.display=v?"":"none";s+=v});
+  document.getElementById("empty").style.display=s?"none":"block";
+  const art=document.getElementById("artikli"),pk=document.getElementById("paketi");
+  art.style.display=k==="pak"?"none":"";pk.style.display=k==="all"||k==="pak"?"":"none";
+  pk.style.paddingTop=k==="pak"?"":"0";
+  (k==="pak"?pk:art).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+});
+}
 </script>
 </body>
 </html>
