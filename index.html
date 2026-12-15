@@ -194,6 +194,16 @@ body.has{padding-bottom:100px}
 .shs{color:var(--mu);margin:4px 0 0}
 .shs.ok{color:var(--ink)}
 .shbox pre{white-space:pre-wrap;font:400 16px/24px var(--f);background:var(--pov);border-radius:16px;padding:16px;margin:16px 0;user-select:text;-webkit-user-select:text}
+.chk{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 16px;border:1px solid var(--ln);border-radius:16px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk .bx{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--ln);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.chk .bx svg{width:16px;height:16px;opacity:0;transition:opacity .2s}
+.chk input:checked+.bx{background:var(--acc);border-color:var(--acc)}
+.chk input:checked+.bx svg{opacity:1}
+.chk input:focus-visible+.bx{outline:2px solid var(--ink);outline-offset:2px}
+.chk b{display:block;font-size:16px;line-height:24px;font-weight:600}
+.chk small{display:block;font-size:12px;line-height:16px;color:var(--mu)}
+.chk:has(input:checked){border-color:var(--acc3);background:var(--acc2)}
 .shact{display:flex;gap:8px}
 .shact button{flex:1;height:48px;border-radius:12px;font-weight:600;font-size:16px;border:1px solid var(--ln);background:var(--bg)}
 .shact .dk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -288,6 +298,7 @@ body.has{padding-bottom:100px}
   <div class="shbox">
     <h3 id="shT">Poruka za DM</h3>
     <p class="shs" id="shs"></p>
+    <label class="chk"><input type="checkbox" id="prov"><span class="bx" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Proveri artikle pre slanja</b><small>Otvaram celofan i probam da li slušalice rade</small></span></label>
     <pre id="msg"></pre>
     <div class="shact"><button data-x>Zatvori</button><button class="dk" id="copy2">Kopiraj ponovo</button></div>
   </div>
@@ -354,9 +365,11 @@ cats.addEventListener("click",e=>{const b=e.target.closest(".st button");if(!b||
 ol.addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(!b)return;const n=b.dataset.n;O[n]=(O[n]||0)+ +b.dataset.d;if(O[n]<1)delete O[n];save();draw()});
 tog.addEventListener("click",()=>{op.hidden=!op.hidden;tog.setAttribute("aria-expanded",!op.hidden);draw()});
 document.getElementById("clr").addEventListener("click",()=>{O={};save();draw()});
+const prov=document.getElementById("prov");prov.checked=localStorage.getItem("trifke-prov")==="1";
+prov.addEventListener("change",()=>{localStorage.setItem("trifke-prov",prov.checked?"1":"0");doCopy()});
 const sheet=document.getElementById("sheet"),shs=document.getElementById("shs"),mbox=document.getElementById("msg"),c2=document.getElementById("copy2");
 const buildMsg=()=>{const L=Object.entries(O),cnt=L.reduce((s,[,q])=>s+q,0),tot=L.reduce((s,[n,q])=>s+UP(n,q)*q,0);
-  return ["Zdravo! Želim da poručim:","",...L.map(([n,q])=>`• ${n} × ${q}${q>1?` (${fmt(UP(n,q))} din/kom)`:""} = ${fmt(UP(n,q)*q)} din`),"",`Ukupno: ${cnt} kom, ${fmt(tot)} din`].join("\n")};
+  return ["Zdravo! Želim da poručim:","",...L.map(([n,q])=>`• ${n} × ${q}${q>1?` (${fmt(UP(n,q))} din/kom)`:""} = ${fmt(UP(n,q)*q)} din`),"",`Ukupno: ${cnt} kom, ${fmt(tot)} din`,...(prov.checked?["","Molim te da proveriš artikle pre slanja."]:[])].join("\n")};
 const doCopy=async()=>{const m=buildMsg();mbox.textContent=m;
   try{await navigator.clipboard.writeText(m);shs.textContent="Kopirano. Otvori DM i nalepi poruku.";shs.className="shs ok";c2.textContent="Kopirano"}
   catch(err){shs.textContent="Kopiranje nije uspelo. Označi tekst ispod i kopiraj ga ručno.";shs.className="shs";c2.textContent="Pokušaj ponovo"}
