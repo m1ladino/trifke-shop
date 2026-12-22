@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Trifke Shop</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Trifke Shop">
-<meta property="og:description" content="Cene za preprodavce. Više komada, niža cena.">
-<meta property="og:image" content="https://m1ladino.github.io/trifke-shop/thumb.png">
+<meta property="og:title" content="Trifke Shop: Novogodišnja akcija do −31%">
+<meta property="og:description" content="Snižene cene za preprodavce do 28. decembra. Uzmeš više komada, cena pada još.">
+<meta property="og:image" content="https://m1ladino.github.io/trifke-shop/thumb-ng.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://m1ladino.github.io/trifke-shop/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Trifke Shop">
-<meta name="twitter:description" content="Cene za preprodavce. Više komada, niža cena.">
-<meta name="twitter:image" content="https://m1ladino.github.io/trifke-shop/thumb.png">
+<meta name="twitter:title" content="Trifke Shop: Novogodišnja akcija do −31%">
+<meta name="twitter:description" content="Snižene cene za preprodavce do 28. decembra. Uzmeš više komada, cena pada još.">
+<meta name="twitter:image" content="https://m1ladino.github.io/trifke-shop/thumb-ng.png">
 <meta name="claude:search" content="Sajt Trifke elektronike sa cenovnikom kopija Apple i Samsung slušalica, satova, punjača, maskica i novčanika, i pravilnikom saradnje o isporuci i zameni. Posetilac bira artikle, slaže porudžbinu i kopira je kao poruku za DM. Crno-beli izgled sa velikim cenama u listi.">
-<meta name="description" content="Cene za preprodavce. Više komada, niža cena.">
+<meta name="description" content="Snižene cene za preprodavce do 28. decembra. Uzmeš više komada, cena pada još.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -213,9 +213,70 @@ body.has{padding-bottom:100px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:400px){.facts b{font-size:16px;line-height:24px}.facts div:nth-child(even){padding-left:12px}.facts div:nth-child(odd){padding-right:12px}.w{padding:0 20px}.chips{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.top .w{gap:8px}.logo{font-size:20px}.top nav a{padding:0 12px}}
 
+/* novogodisnja akcija (sklanja se sama kad istekne: body bez klase .ak) */
+.ak{--acc:#c8102e;--acc2:#fdecee;--acc3:#f6c6cd}
+.zk,.odb,.lamp,.sneg,.masna,.ng{display:none}
+body:not(.ak) .zk{display:none!important}
+.ak .zk{display:block}.ak .red{display:none}
+.ak .hero{padding-top:72px}
+.ak .hero .mark{fill:#fff;width:76px;height:96px;right:20px;top:44px;transform:rotate(8deg)}
+.ak .masna{display:block}
+.lamp{position:absolute;z-index:-1;top:0;left:0;width:1200px;height:48px}
+.ak .lamp{display:block}
+.lamp path{fill:none;stroke:#4a4a4a;stroke-width:2}
+.lamp .c{fill:#ff3350}.lamp .b{fill:#fff}
+.lamp .c{animation:sij 2.4s ease-in-out infinite}.lamp .b{animation:sij 2.4s ease-in-out -1.2s infinite}
+@keyframes sij{50%{opacity:.35}}
+.ak .sneg{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sneg i{position:absolute;top:-8px;border-radius:50%;background:#fff;animation:pad linear infinite}
+@keyframes pad{to{transform:translate(24px,720px)}}
+.ak .odb{display:flex;gap:8px;margin-top:20px}
+.odb div{width:64px;padding:8px 0;border-radius:12px;background:var(--acc);text-align:center}
+.odb b{display:block;font-size:24px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.odb span{display:block;font-size:12px;line-height:16px}
+.ak .hero p{color:#d6d6d6}
+.it.sn .p .u{color:var(--acc);font-weight:700}
+.it .p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.it .p s,.it .p em{margin-left:0}
+.it.sn .p s{font-size:16px}
+.it .pc{font-size:16px;line-height:24px;font-weight:700;background:var(--acc);color:#fff;padding:0 8px;border-radius:12px;white-space:nowrap}.it .pc:empty{display:none}
+.it.sn .p em{background:var(--acc2);color:var(--acc)}
+.ak .copy{background:var(--acc);color:#fff}
+.ak footer{background:var(--blk);color:#bdbdbd;border:0;padding:40px 0}
+.ak .ng{display:block;color:#fff;font-weight:700;font-size:24px;line-height:32px;letter-spacing:-.02em;margin-bottom:8px}
+@media(min-width:860px){
+ .ak .hero{padding-top:88px;min-height:520px}
+ .ak .hero .mark{width:192px;height:240px;right:72px;top:56px}
+ .odb div{width:80px;padding:12px 0}.odb b{font-size:32px;line-height:36px}
+ .ak .hero .facts{padding-top:216px}
+}
+.nanos{display:none}
+.ak .nanos{display:block;position:absolute;z-index:-1;left:-1px;bottom:-1px;width:calc(100% + 2px);height:36px;fill:#fff}
+.ak .hero{padding-bottom:36px;border-bottom-left-radius:0;border-bottom-right-radius:0;background:linear-gradient(var(--blk) calc(100% - 4px),#fff 0)}
+.topp{padding:8px 0 40px}
+.topp h2{font-size:28px;line-height:32px}
+.tg{display:grid;gap:12px;margin-top:16px}
+.it.tc{margin:0;padding:16px;border:0;border-radius:20px;background:var(--pov);grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n st" "p st";gap:4px 12px}
+.it.tc .n{font-weight:600;font-size:20px;line-height:28px}
+.it.tc .p .u{width:100%;font-size:24px;line-height:32px;letter-spacing:-.02em}
+.it.tc .st{height:48px;border:0;background:var(--acc);color:#fff}
+.it.tc .st button{width:48px;height:48px;margin:0;font-size:0;background:linear-gradient(#fff,#fff) center/16px 2px no-repeat;transition:background-color .2s ease,transform .12s ease,width .25s ease,opacity .2s ease}
+.it.tc .st .pl{background:linear-gradient(#fff,#fff) center/16px 2px no-repeat,linear-gradient(#fff,#fff) center/2px 16px no-repeat}
+.it.tc .st .mi{width:0}.it.tc.in .st .mi{width:48px}
+@media(hover:hover){.it.tc .st button:hover{background-color:#9c0a22}}
+.it.tc .pc.sl{background:var(--acc);color:#fff}
+.it .pc.sl{background:var(--acc2);color:var(--acc)}
+@media(min-width:860px){
+ .ak .hero{padding-bottom:56px;background:linear-gradient(var(--blk) calc(100% - 8px),#fff 0)}.ak .nanos{height:52px}
+ .topp{padding:0 0 64px}.topp h2{font-size:40px;line-height:44px}
+ .tg{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+ .it.tc{padding:24px;border-radius:24px;grid-template-areas:"n n" "p st";align-items:end;gap:16px 12px}
+ .it.tc .p .u{font-size:32px;line-height:36px;width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sneg i{top:var(--y)}}
 </style>
 </head>
 <body>
+<script>{const t=Date.now();if(t>=Date.parse("2026-12-23T00:00:00+01:00")&&t<Date.parse("2026-12-29T00:00:00+01:00"))document.body.classList.add("ak")}</script>
 
 <header class="top"><div class="w">
   <a class="logo" href="#pocetak" aria-label="Trifke, na početak"><svg viewBox="600 500 732 932" aria-hidden="true"><path d="M634 575Q634 507 703 507C820 515 909 600 909 715L909 902L818 902L818 750Q818 720 790 728L722 755Q680 770 650 740Q634 722 634 690ZM1298 575Q1298 507 1229 507C1112 515 1023 600 1023 715L1023 902L1114 902L1114 750Q1114 720 1142 728L1210 755Q1252 770 1282 740Q1298 722 1298 690ZM664 902L1268 902Q1323 902 1323 957L1323 1105C1323 1300 1180 1425 966 1425C752 1425 609 1300 609 1105L609 957Q609 902 664 902Z"/></svg>Trifke</a>
@@ -224,10 +285,14 @@ body.has{padding-bottom:100px}
 
 <main>
 <div class="w hwrap"><div class="hero" id="pocetak">
-  <svg class="mark" viewBox="600 500 732 932" aria-hidden="true"><path d="M634 575Q634 507 703 507C820 515 909 600 909 715L909 902L818 902L818 750Q818 720 790 728L722 755Q680 770 650 740Q634 722 634 690ZM1298 575Q1298 507 1229 507C1112 515 1023 600 1023 715L1023 902L1114 902L1114 750Q1114 720 1142 728L1210 755Q1252 770 1282 740Q1298 722 1298 690ZM664 902L1268 902Q1323 902 1323 957L1323 1105C1323 1300 1180 1425 966 1425C752 1425 609 1300 609 1105L609 957Q609 902 664 902Z"/></svg>
+  <svg class="lamp" viewBox="0 0 1200 48" aria-hidden="true"><path d="M0 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0q60 40 120 0"/><rect class="c" x="16" y="12" width="8" height="16" rx="4"/><rect class="b" x="56" y="20" width="8" height="16" rx="4"/><rect class="c" x="96" y="12" width="8" height="16" rx="4"/><rect class="b" x="136" y="12" width="8" height="16" rx="4"/><rect class="c" x="176" y="20" width="8" height="16" rx="4"/><rect class="b" x="216" y="12" width="8" height="16" rx="4"/><rect class="c" x="256" y="12" width="8" height="16" rx="4"/><rect class="b" x="296" y="20" width="8" height="16" rx="4"/><rect class="c" x="336" y="12" width="8" height="16" rx="4"/><rect class="b" x="376" y="12" width="8" height="16" rx="4"/><rect class="c" x="416" y="20" width="8" height="16" rx="4"/><rect class="b" x="456" y="12" width="8" height="16" rx="4"/><rect class="c" x="496" y="12" width="8" height="16" rx="4"/><rect class="b" x="536" y="20" width="8" height="16" rx="4"/><rect class="c" x="576" y="12" width="8" height="16" rx="4"/><rect class="b" x="616" y="12" width="8" height="16" rx="4"/><rect class="c" x="656" y="20" width="8" height="16" rx="4"/><rect class="b" x="696" y="12" width="8" height="16" rx="4"/><rect class="c" x="736" y="12" width="8" height="16" rx="4"/><rect class="b" x="776" y="20" width="8" height="16" rx="4"/><rect class="c" x="816" y="12" width="8" height="16" rx="4"/><rect class="b" x="856" y="12" width="8" height="16" rx="4"/><rect class="c" x="896" y="20" width="8" height="16" rx="4"/><rect class="b" x="936" y="12" width="8" height="16" rx="4"/><rect class="c" x="976" y="12" width="8" height="16" rx="4"/><rect class="b" x="1016" y="20" width="8" height="16" rx="4"/><rect class="c" x="1056" y="12" width="8" height="16" rx="4"/><rect class="b" x="1096" y="12" width="8" height="16" rx="4"/><rect class="c" x="1136" y="20" width="8" height="16" rx="4"/><rect class="b" x="1176" y="12" width="8" height="16" rx="4"/></svg>
+  <div class="sneg" aria-hidden="true"><i style="left:50%;--y:18%;width:4px;height:4px;opacity:0.2;animation-duration:14s;animation-delay:-13s"></i><i style="left:46%;--y:86%;width:8px;height:8px;opacity:0.2;animation-duration:13s;animation-delay:-8s"></i><i style="left:11%;--y:67%;width:4px;height:4px;opacity:0.3;animation-duration:12s;animation-delay:-1s"></i><i style="left:70%;--y:66%;width:4px;height:4px;opacity:0.2;animation-duration:13s;animation-delay:-13s"></i><i style="left:28%;--y:92%;width:8px;height:8px;opacity:0.5;animation-duration:13s;animation-delay:-9s"></i><i style="left:74%;--y:62%;width:4px;height:4px;opacity:0.2;animation-duration:21s;animation-delay:-7s"></i><i style="left:17%;--y:49%;width:4px;height:4px;opacity:0.3;animation-duration:20s;animation-delay:-4s"></i><i style="left:73%;--y:51%;width:8px;height:8px;opacity:0.5;animation-duration:13s;animation-delay:-13s"></i><i style="left:13%;--y:86%;width:8px;height:8px;opacity:0.5;animation-duration:14s;animation-delay:-10s"></i><i style="left:12%;--y:82%;width:4px;height:4px;opacity:0.5;animation-duration:17s;animation-delay:-2s"></i><i style="left:79%;--y:38%;width:8px;height:8px;opacity:0.3;animation-duration:12s;animation-delay:-10s"></i><i style="left:99%;--y:52%;width:8px;height:8px;opacity:0.3;animation-duration:18s;animation-delay:-18s"></i><i style="left:38%;--y:43%;width:4px;height:4px;opacity:0.2;animation-duration:17s;animation-delay:-7s"></i><i style="left:38%;--y:79%;width:4px;height:4px;opacity:0.3;animation-duration:21s;animation-delay:-10s"></i><i style="left:36%;--y:89%;width:8px;height:8px;opacity:0.2;animation-duration:19s;animation-delay:-3s"></i><i style="left:21%;--y:55%;width:8px;height:8px;opacity:0.2;animation-duration:18s;animation-delay:-15s"></i><i style="left:85%;--y:21%;width:4px;height:4px;opacity:0.5;animation-duration:12s;animation-delay:-9s"></i><i style="left:43%;--y:56%;width:12px;height:12px;opacity:0.5;animation-duration:17s;animation-delay:-15s"></i><i style="left:58%;--y:20%;width:8px;height:8px;opacity:0.2;animation-duration:24s;animation-delay:-8s"></i><i style="left:85%;--y:20%;width:4px;height:4px;opacity:0.2;animation-duration:23s;animation-delay:-23s"></i><i style="left:82%;--y:85%;width:8px;height:8px;opacity:0.5;animation-duration:16s;animation-delay:-14s"></i><i style="left:49%;--y:56%;width:4px;height:4px;opacity:0.2;animation-duration:23s;animation-delay:-14s"></i><i style="left:78%;--y:26%;width:4px;height:4px;opacity:0.3;animation-duration:14s;animation-delay:-0s"></i><i style="left:36%;--y:28%;width:4px;height:4px;opacity:0.5;animation-duration:24s;animation-delay:-7s"></i><i style="left:63%;--y:22%;width:4px;height:4px;opacity:0.2;animation-duration:18s;animation-delay:-14s"></i><i style="left:35%;--y:29%;width:4px;height:4px;opacity:0.3;animation-duration:20s;animation-delay:-17s"></i><i style="left:53%;--y:57%;width:4px;height:4px;opacity:0.5;animation-duration:23s;animation-delay:-12s"></i><i style="left:10%;--y:34%;width:4px;height:4px;opacity:0.2;animation-duration:14s;animation-delay:-3s"></i><i style="left:1%;--y:74%;width:8px;height:8px;opacity:0.5;animation-duration:15s;animation-delay:-5s"></i><i style="left:0%;--y:30%;width:4px;height:4px;opacity:0.3;animation-duration:16s;animation-delay:-11s"></i><i style="left:40%;--y:28%;width:8px;height:8px;opacity:0.5;animation-duration:21s;animation-delay:-16s"></i><i style="left:86%;--y:18%;width:8px;height:8px;opacity:0.3;animation-duration:22s;animation-delay:-21s"></i><i style="left:50%;--y:62%;width:12px;height:12px;opacity:0.3;animation-duration:20s;animation-delay:-12s"></i><i style="left:81%;--y:63%;width:4px;height:4px;opacity:0.2;animation-duration:19s;animation-delay:-6s"></i><i style="left:56%;--y:32%;width:4px;height:4px;opacity:0.2;animation-duration:15s;animation-delay:-10s"></i><i style="left:13%;--y:12%;width:8px;height:8px;opacity:0.5;animation-duration:12s;animation-delay:-2s"></i><i style="left:46%;--y:90%;width:8px;height:8px;opacity:0.2;animation-duration:13s;animation-delay:-1s"></i><i style="left:78%;--y:60%;width:12px;height:12px;opacity:0.2;animation-duration:15s;animation-delay:-8s"></i><i style="left:46%;--y:72%;width:4px;height:4px;opacity:0.2;animation-duration:21s;animation-delay:-3s"></i><i style="left:59%;--y:73%;width:12px;height:12px;opacity:0.3;animation-duration:19s;animation-delay:-9s"></i><i style="left:13%;--y:55%;width:4px;height:4px;opacity:0.5;animation-duration:14s;animation-delay:-4s"></i><i style="left:20%;--y:78%;width:4px;height:4px;opacity:0.2;animation-duration:23s;animation-delay:-6s"></i><i style="left:18%;--y:81%;width:8px;height:8px;opacity:0.2;animation-duration:17s;animation-delay:-16s"></i><i style="left:11%;--y:45%;width:4px;height:4px;opacity:0.5;animation-duration:22s;animation-delay:-11s"></i></div>
+  <svg class="nanos" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48V28C120 4 240 8 360 24S600 44 740 22S1000 2 1200 26V48Z"/></svg>
+  <svg class="mark" viewBox="600 500 732 932" aria-hidden="true"><path d="M634 575Q634 507 703 507C820 515 909 600 909 715L909 902L818 902L818 750Q818 720 790 728L722 755Q680 770 650 740Q634 722 634 690ZM1298 575Q1298 507 1229 507C1112 515 1023 600 1023 715L1023 902L1114 902L1114 750Q1114 720 1142 728L1210 755Q1252 770 1282 740Q1298 722 1298 690ZM664 902L1268 902Q1323 902 1323 957L1323 1105C1323 1300 1180 1425 966 1425C752 1425 609 1300 609 1105L609 957Q609 902 664 902Z"/><g class="masna"><path fill="#c8102e" d="M916 902h100v523h-100ZM609 1080h714v88H609Z"/><path fill="#e8203f" d="M966 1124C880 1000 730 1010 740 1110C748 1200 880 1200 966 1124C1052 1000 1202 1010 1192 1110C1184 1200 1052 1200 966 1124Z"/><path fill="#9c0a22" d="M966 1124C900 1060 810 1050 800 1106C808 1150 890 1152 966 1124C1042 1060 1122 1050 1132 1106C1124 1150 1042 1152 966 1124Z"/><rect x="920" y="1078" width="92" height="92" rx="24" fill="#e8203f"/></g></svg>
   <div class="ht">
-    <h1>Kupi povoljno. Prodaj sa zaradom.</h1>
-    <p>Kopije Apple i Samsung slušalica, satova i punjača po cenama za preprodavce. Složi porudžbinu i pošalji je u DM.</p>
+    <h1><span class="red">Kupi povoljno. Prodaj sa zaradom.</span><span class="zk">Novogodišnja akcija do −31%</span></h1>
+    <p><span class="red">Kopije Apple i Samsung slušalica, satova i punjača po cenama za preprodavce. Složi porudžbinu i pošalji je u DM.</span><span class="zk">Kopije Apple i Samsung elektronike za preprodavce. Važi do 28. decembra.</span></p>
+    <div class="odb" id="odb" role="timer" aria-label="Do kraja akcije"><div><b>0</b><span>dana</span></div><div><b>00</b><span>sati</span></div><div><b>00</b><span>minuta</span></div><div><b>00</b><span>sekundi</span></div></div>
   </div>
   <div class="facts" aria-label="Isporuka i zamena ukratko">
     <div><b>1 do 5 dana</b><span>Isporuka u Srbiji</span></div>
@@ -237,15 +302,17 @@ body.has{padding-bottom:100px}
   </div>
 </div></div>
 
+<section class="topp zk"><div class="w"><h2>Izdvajamo iz akcije</h2><div class="tg" id="tg"></div></div></section>
+
 <section id="cenovnik"><div class="w">
   <div class="shead"><h2>Artikli</h2><span id="total"></span></div>
   <p class="sub">Klikni + pored artikla. Kad završiš, dole klikni <b>Kopiraj porudžbinu</b> i dobićeš gotovu poruku za DM.</p>
   <div class="disc">
-    <div><h3>Više komada, niža cena</h3><p>Popust po komadu istog modela</p></div>
+    <div><h3>Više komada, niža cena</h3><p>Popust po komadu istog modela<span class="zk">Važi i preko akcijskih cena</span></p></div>
     <div class="dg">
       <div><b>−100 din</b><span>2 komada</span></div>
       <div><b>−150 din</b><span>3 komada</span></div>
-      <div><b>−200 din</b><span>4+ komada</span></div>
+      <div><b>−200 din</b><span>4+ komada<span class="zk">AirPods 2, 3, 4, Pro 2: −170</span></span></div>
       <div><b>−500 din</b><span>Satovi, 4+ komada</span></div>
     </div>
   </div>
@@ -287,7 +354,7 @@ body.has{padding-bottom:100px}
 </div></section>
 </main>
 
-<footer><div class="w"><span>© <span id="god"></span> Trifke</span></div></footer>
+<footer><div class="w"><span class="ng">Srećna Nova godina!</span><span>© <span id="god"></span> Trifke</span></div></footer>
 
 <div class="obar" id="obar" hidden>
   <div class="opanel" id="opanel" hidden><ul id="olist"></ul><button class="clr" id="clr">Obriši sve</button></div>
@@ -319,8 +386,14 @@ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
 const PR={};C.forEach(c=>c[2].forEach(([n,p])=>{if(p)PR[n]=p}));
 // popust po komadu za isti model: 2 kom -100, 3 kom -150, 4+ kom -200 (satovi 4+ kom -500)
 const CAT={};C.forEach(c=>c[2].forEach(([n])=>CAT[n]=c[0]));
-const DISC=(q,n)=>q>=4?(CAT[n]==="sat"?500:200):q===3?150:q===2?100:0;
-const UP=(n,q)=>PR[n]-DISC(q,n);
+// tokom akcije ovi modeli na 4+ imaju -170 umesto -200
+const A170=["AirPods 2","AirPods 3","AirPods 4","AirPods Pro 2"];
+const DISC=(q,n)=>q>=4?(CAT[n]==="sat"?500:traje()&&A170.includes(n)?170:200):q===3?150:q===2?100:0;
+// novogodisnja akcija: artikal -> akcijska cena; vazi zakljucno sa 28.12.2026, posle se same vracaju redovne cene
+const AK={"AirPods 2": 1890, "AirPods 3": 1890, "AirPods 4": 1890, "AirPods Pro 2": 1890, "AirPods 2 JAČE (bez ANC)": 3090, "AirPods 3 JAČE (bez ANC)": 3090, "AirPods 5 (ANC)": 3990, "AirPods Pro 3 (ANC)": 2990, "AirPods Max (ANC)": 13190, "Samsung Buds 2 Pro": 3190, "Samsung Buds 3 Pro": 3390, "Apple Watch Ultra 2": 7690, "Apple Watch serija 12 (high copy)": 7690, "HK10 Ultra 3": 6190, "Apple punjač (kabl + adapter)": 1190, "MagSafe punjač": 2990, "Battery pack": 2690, "Apple maskice (18 serija)": 2100, "Apple wallet kožni": 1800, "Apple wallet hrapavi": 2100, "Apple punjač (Type-C)": 1790};
+const POC=Date.parse("2026-12-23T00:00:00+01:00"),KRAJ=Date.parse("2026-12-29T00:00:00+01:00"),traje=()=>Date.now()>=POC&&Date.now()<KRAJ;
+const P=n=>traje()&&AK[n]?AK[n]:PR[n];
+const UP=(n,q)=>P(n)-DISC(q,n);
 
 document.getElementById("god").textContent=new Date().getFullYear();
 const top=document.querySelector(".top"),nav=document.getElementById("nav"),pill=nav.querySelector("i"),NL=[...nav.querySelectorAll("a")];
@@ -329,7 +402,11 @@ const navSync=()=>{top.classList.toggle("sc",scrollY>8);const pr=document.getEle
 addEventListener("scroll",navSync,{passive:true});addEventListener("resize",navSync);pill.style.transition="none";navSync();requestAnimationFrame(()=>requestAnimationFrame(()=>pill.style.transition=""));document.fonts?.ready.then(navSync);
 const chips=document.getElementById("chips"),cats=document.getElementById("cats");
 chips.innerHTML=F.map(([k,l])=>`<button class="chip${k==="all"?" on":""}" data-k="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
-cats.innerHTML=C.map(([k,t,it])=>`<div class="cat" id="k-${k}" data-c="${k}"><h3>${t}<span>${it.length} ${it.length===1?"model":"modela"}</span></h3>${it.map(([n,p])=>`<div class="it"><span class="n">${n}</span>${p?`<span class="p"><span class="u">${fmt(p)} din</span><s></s><em></em></span><span class="st"><button class="mi" data-n="${n}" data-d="-1" aria-label="Jedan manje: ${n}">−</button><output aria-label="Komada: ${n}">0</output><button class="pl" data-n="${n}" data-d="1" aria-label="Jedan više: ${n}">+</button></span>`:`<span class="p dm">Pitajte u DM</span>`}</div>`).join("")}</div>`).join("");
+cats.innerHTML=C.map(([k,t,it])=>`<div class="cat" id="k-${k}" data-c="${k}"><h3>${t}<span>${it.length} ${it.length===1?"model":"modela"}</span></h3>${it.map(([n,p])=>`<div class="it"><span class="n">${n}</span>${p?`<span class="p"><span class="u">${fmt(p)} din</span><s></s><strong class="pc"></strong><em></em></span><span class="st"><button class="mi" data-n="${n}" data-d="-1" aria-label="Jedan manje: ${n}">−</button><output aria-label="Komada: ${n}">0</output><button class="pl" data-n="${n}" data-d="1" aria-label="Jedan više: ${n}">+</button></span>`:`<span class="p dm">Pitajte u DM</span>`}</div>`).join("")}</div>`).join("");
+
+// tri izdvojena artikla, dugmad rade isto kao u cenovniku
+const tg=document.getElementById("tg");
+tg.innerHTML=["AirPods 5 (ANC)","AirPods 4","AirPods Pro 2"].map(n=>`<div class="it tc"><span class="n">${n}</span><span class="p"><span class="u"></span><s></s><strong class="pc"></strong><em></em></span><span class="st"><button class="mi" data-n="${n}" data-d="-1" aria-label="Jedan manje: ${n}">−</button><output aria-label="Komada: ${n}">0</output><button class="pl" data-n="${n}" data-d="1" aria-label="Jedan više: ${n}">+</button></span></div>`).join("");
 
 document.getElementById("total").textContent=C.reduce((s,c)=>s+c[2].filter(x=>x[1]).length,0)+" modela";
 const side=document.getElementById("side");
@@ -358,10 +435,10 @@ function draw(){
   document.getElementById("ocnt").textContent=`${cnt} kom · ${op.hidden?"pogledaj":"sakrij"}`;
   document.getElementById("osum").textContent=`${fmt(tot)} din`;
   ol.innerHTML=L.map(([n,q])=>`<li><span>${n}</span><span class="qty"><button data-n="${n}" data-d="-1" aria-label="Manje">−</button><output>${q}</output><button data-n="${n}" data-d="1" aria-label="Više">+</button></span><span class="ot">${fmt(UP(n,q)*q)} din</span></li>`).join("");
-  cats.querySelectorAll(".st").forEach(s=>{const q=O[s.querySelector(".pl").dataset.n]||0;const it=s.closest(".it"),nm=s.querySelector(".pl").dataset.n,d=DISC(q,nm);it.querySelector(".u").textContent=fmt(PR[nm]-d)+" din";it.querySelector("s").textContent=d?fmt(PR[nm])+" din":"";it.querySelector("em").textContent=d?"−"+d+"/kom":"";
+  document.querySelectorAll(".st").forEach(s=>{const q=O[s.querySelector(".pl").dataset.n]||0;const it=s.closest(".it"),nm=s.querySelector(".pl").dataset.n,d=DISC(q,nm);it.classList.toggle("sn",P(nm)<PR[nm]);it.querySelector(".u").textContent=fmt(UP(nm,q))+" din";it.querySelector("s").textContent=UP(nm,q)<PR[nm]?fmt(PR[nm])+" din":"";const pc=Math.floor((1-UP(nm,q)/PR[nm])*100);it.querySelector(".pc").classList.toggle("sl",pc<20);it.querySelector(".pc").textContent=P(nm)<PR[nm]&&pc>0?"−"+pc+"%":"";it.querySelector("em").textContent=d?"−"+d+"/kom":"";
     const o=s.querySelector("output");if(o.textContent!==String(q)){o.textContent=q;if(q){o.classList.remove("bump");void o.offsetWidth;o.classList.add("bump")}}s.closest(".it").classList.toggle("in",q>0)});
 }
-cats.addEventListener("click",e=>{const b=e.target.closest(".st button");if(!b||b.disabled)return;const n=b.dataset.n;O[n]=(O[n]||0)+ +b.dataset.d;if(O[n]<1)delete O[n];save();draw()});
+[tg,cats].forEach(k=>k.addEventListener("click",e=>{const b=e.target.closest(".st button");if(!b||b.disabled)return;const n=b.dataset.n;O[n]=(O[n]||0)+ +b.dataset.d;if(O[n]<1)delete O[n];save();draw()}));
 ol.addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(!b)return;const n=b.dataset.n;O[n]=(O[n]||0)+ +b.dataset.d;if(O[n]<1)delete O[n];save();draw()});
 tog.addEventListener("click",()=>{op.hidden=!op.hidden;tog.setAttribute("aria-expanded",!op.hidden);draw()});
 document.getElementById("clr").addEventListener("click",()=>{O={};save();draw()});
@@ -381,7 +458,12 @@ document.getElementById("copy").addEventListener("click",()=>{if(!Object.keys(O)
 c2.addEventListener("click",doCopy);
 sheet.addEventListener("click",e=>{if(e.target.closest("[data-x]"))closeSheet()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet()});
-draw();
+const odb=[...document.querySelectorAll("#odb b")];let ti;
+const otk=()=>{const t=Math.max(0,Math.floor((KRAJ-Date.now())/1000)),z=x=>String(x).padStart(2,"0");
+  [Math.floor(t/86400),z(Math.floor(t/3600)%24),z(Math.floor(t/60)%60),z(t%60)].forEach((v,i)=>odb[i].textContent=v);
+  if(traje()!==document.body.classList.contains("ak")){document.body.classList.toggle("ak",traje());draw()}
+  if(Date.now()>=KRAJ)clearInterval(ti)};
+ti=setInterval(otk,1000);draw();otk();
 }
 </script>
 </body>
